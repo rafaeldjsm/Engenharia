@@ -6,7 +6,7 @@ desta pasta. O dimensionamento mora aqui; a precificação (massa linear
 
 ## Dimensionamento de seção U enrijecida (Ue)
 
-- `dimensionamento_secao_ue_original.ipynb` — original de Rafael
+- `dimensionamento_secao_ue_original.ipynb` — original
   ("Dimensionamento secao Ue.ipynb", 20 células, modificado em 2021-07-09),
   recuperado do Drive conectado. **Não alterado.** O original do Drive tem código idêntico ao
   `../Dimensionamento_secao_Ue.ipynb` desta pasta; por isso ele não é
@@ -73,7 +73,7 @@ ligações, enrijecedores transversais, fadiga ou incêndio.
 
 ## Estruturas de aço 3
 
-- `estruturas_de_aco_3_original.ipynb` — original de Rafael
+- `estruturas_de_aco_3_original.ipynb` — original
   ("ESTRUTURAS DE ACO 3.ipynb", 202 células, criado em 2021-07-09,
   modificado em 2022-09-05), recuperado do Drive conectado pelo ID do link
   do Colab. **Não alterado.** É, segundo ele, um dos notebooks que mais usou

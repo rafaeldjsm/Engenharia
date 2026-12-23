@@ -1,6 +1,6 @@
 # Estradas, fluidos e terraplenagem — análise e módulos melhorados
 
-Origem: repo `Engenharia` de Rafael, clonado em `/tmp/Engenharia_clone`, lido
+Origem: repo `Engenharia`, clonado em `/tmp/Engenharia_clone`, lido
 apenas como texto/JSON (nenhum código, notebook ou script original foi
 executado). Os módulos desta pasta são reimplementações novas das ideias
 técnicas padrão, documentadas em português, com funções puras, docstrings e
