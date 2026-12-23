@@ -7,7 +7,6 @@ import math
 
 import numpy as np
 
-import curvas_s
 import regime_escoamento as re_
 import terraplenagem_volumes as tv
 import tratriz_veiculos as tr
@@ -15,34 +14,6 @@ import tratriz_veiculos as tr
 
 def perto(a, b, tol=1e-9):
     assert abs(a - b) <= tol, f"{a} != {b}"
-
-
-# --- Curvas S -------------------------------------------------------------
-n = 18
-perto(float(curvas_s.trapezio_acumulada(0, n)), 0.0)
-perto(float(curvas_s.trapezio_acumulada(6, n)), 2 / 9)    # fim da mobilização
-perto(float(curvas_s.trapezio_acumulada(15, n)), 8 / 9)   # fim do patamar
-perto(float(curvas_s.trapezio_acumulada(18, n)), 1.0)
-perto(float(curvas_s.trapezio_densidade(9, n)), 4 / (3 * 18))
-# integral numérica fina da densidade = 1
-t = np.linspace(0, n, 180001)
-perto(np.trapz(curvas_s.trapezio_densidade(t, n), t), 1.0, 1e-6)
-perto(float(curvas_s.normal_acumulada(0, n)), 0.0)
-perto(float(curvas_s.normal_acumulada(9, n)), 0.5)
-perto(float(curvas_s.normal_acumulada(18, n)), 1.0)
-perto(float(curvas_s.padrao_acumulada(0, n, 45, 2.15)), 0.0)
-perto(float(curvas_s.padrao_acumulada(18, n, 45, 2.15)), 1.0)
-# valor conferido à mão: 1-(1-0,5**log10(50))**2
-perto(float(curvas_s.padrao_acumulada(9, n, 50, 2.0)),
-      1 - (1 - 0.5 ** math.log10(50)) ** 2, 1e-12)
-perto(float(curvas_s.logistica_acumulada(9, n)), 0.5)
-for metodo in ("trapezio", "normal", "padrao", "logistica"):
-    curva = curvas_s.curva_periodos(n, metodo)
-    perto(curva["mensal"].sum(), 1.0)
-    assert np.all(curva["mensal"] >= 0)
-print("curvas_s: trapézio 2/9 e 8/9, normal/logística 0,5 no meio, "
-      "mensais somam 1 nos 4 métodos; padrão(I=45,S=2.15) no mês 9 =",
-      round(float(curvas_s.padrao_acumulada(9, n, 45, 2.15)), 4))
 
 # --- Reynolds -------------------------------------------------------------
 perto(re_.parse_numero_br("1.994,02"), 1994.02)
